@@ -4,6 +4,11 @@
   "type": "module",
   "version": "0.0.0",
   "exports": {
+    "./local-supabase": {
+      "browser": null,
+      "development": "./src/local-supabase.ts",
+      "default": "./dist/local-supabase.js"
+    },
     "./env": {
       "browser": null,
       "development": "./src/env.ts",

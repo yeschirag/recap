@@ -1,10 +1,12 @@
 import { loadServerEnv } from '@recap/config/server';
 import { createLogger } from '@recap/config/logger';
 import { createApp } from './app.js';
+import { createServices } from './services.js';
 
 const env = loadServerEnv();
 const logger = createLogger('api', env.LOG_LEVEL);
-const server = createApp({ logger }).listen(env.PORT, env.HOST);
+const services = createServices(env);
+const server = createApp({ logger, ...(services ? { services } : {}) }).listen(env.PORT, env.HOST);
 
 server.on('listening', () => {
   logger.info({ port: env.PORT, host: env.HOST }, 'API listening');
@@ -24,6 +26,7 @@ function shutdown() {
   server.close(() => {
     clearTimeout(deadline);
     logger.info('API stopped');
+    void services?.repository.close();
   });
 }
 

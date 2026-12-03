@@ -35,12 +35,12 @@ Load these in addition to the per-task loop in `AGENTS.md` (`writing-plans`, `ex
 
 ## Phase 1: Auth and scoping (FR-1 to FR-4)
 
-- [ ] Drizzle schema and migrations for profiles, courses, instructors, terms, sections, enrollments
+- [x] Drizzle schema and migrations for profiles, courses, instructors, terms, sections, enrollments
 - [ ] Supabase Auth with Google sign-in restricted to `ALLOWED_EMAIL_DOMAIN`
-- [ ] API auth middleware and `requireEnrollment(sectionId)`
-- [ ] RLS policies for section-scoped tables
-- [ ] Seed script for two pilot courses
-- [ ] Web: login, section picker, enroll and unenroll
+- [x] API auth middleware and `requireEnrollment(sectionId)`
+- [x] RLS policies for current tables (own profiles/enrollments, verified-college catalog discovery; future content policies added with their tables)
+- [x] Seed script expanded by owner request: official 2025 CSE, AI & DS and ECE curricula, semesters 1–4 (73 entries); teaching assignments still required
+- [x] Web: login, section picker, enroll and unenroll (local sessions and real join/leave verified; Google provider credentials still pending)
 
 **Acceptance:** a non-college email cannot sign in. A user cannot read any data from a section they are not enrolled in, verified by integration tests against both the API and direct DB access under RLS.
 

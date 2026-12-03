@@ -16,6 +16,10 @@ const serverEnvSchema = z.object({
     .string()
     .regex(/^[a-z0-9]+(?:[.-][a-z0-9]+)*\.[a-z]{2,}$/i)
     .optional(),
+  GOOGLE_AUTH_ENABLED: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((v) => v === 'true'),
   STORAGE_BUCKET: optionalText,
   LLM_PROVIDER: optionalText,
   LLM_MODEL: optionalText,

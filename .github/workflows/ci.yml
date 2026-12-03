@@ -26,18 +26,16 @@ jobs:
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
-      - name: Configure local database credentials
-        run: |
-          password="$(openssl rand -hex 32)"
-          echo "::add-mask::$password"
-          echo "POSTGRES_PASSWORD=$password" >> "$GITHUB_ENV"
-          echo "DATABASE_URL=postgresql://recap:$password@127.0.0.1:54329/recap" >> "$GITHUB_ENV"
-      - run: pnpm db:up
-      - run: pnpm db:migrate
-      - run: pnpm db:migrate
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # v3.2.0
+        with:
+          version: 2.120.0
+      - run: pnpm auth:up
+      - run: pnpm test:integration
+      - run: pnpm db:seed
+      - run: pnpm db:seed
       - name: Verify pgvector
         run: >-
-          docker compose exec -T postgres psql -U recap -d recap
+          docker exec supabase_db_recap psql -U postgres -d postgres
           -v ON_ERROR_STOP=1 -c "SELECT '[1,2,3]'::vector <-> '[1,2,4]'::vector AS distance;"
       - if: always()
-        run: docker compose down
+        run: pnpm auth:down

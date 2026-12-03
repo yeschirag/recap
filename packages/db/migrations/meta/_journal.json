@@ -8,6 +8,41 @@
       "when": 1796264432584,
       "tag": "0000_enable-vector",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796324901503,
+      "tag": "0001_auth-prerequisites",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796324921957,
+      "tag": "0002_auth-catalog",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796324930493,
+      "tag": "0003_auth-grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796325175940,
+      "tag": "0004_curriculum",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796325176709,
+      "tag": "0005_catalog-permissions",
+      "breakpoints": true
     }
   ]
 }

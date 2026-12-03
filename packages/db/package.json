@@ -16,11 +16,12 @@
   },
   "dependencies": {
     "@recap/config": "workspace:*",
+    "@recap/types": "workspace:*",
     "drizzle-orm": "0.45.4",
     "pg": "8.23.1"
   },
   "devDependencies": {
-    "drizzle-kit": "0.31.11",
-    "@types/pg": "8.23.1"
+    "@types/pg": "8.23.1",
+    "drizzle-kit": "0.31.11"
   }
 }

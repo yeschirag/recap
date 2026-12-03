@@ -1,0 +1,662 @@
+{
+  "retrievedOn": "2026-12-04",
+  "entries": [
+    {
+      "program": "CSE",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": "ICS101",
+      "title": "Computer Programming",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": "IMA101",
+      "title": "Discrete Structures and Matrix Algebra",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": "IEC101",
+      "title": "Overview of Computers Workshop",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": "IEC102",
+      "title": "Digital Logic Design",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": "ISK101",
+      "title": "Essential English (bridge course)",
+      "category": "SSHAM 1",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": null,
+      "title": "Foundations in Human Values and Ethics / Energy and Environment",
+      "category": "SSHAM 2 & 3",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": "IMA102",
+      "title": "Probability and Statistics",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": "ICS201",
+      "title": "Data Structures and Algorithms",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": "IEC204",
+      "title": "Signals and Systems",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": "ICS103",
+      "title": "Computer Architecture",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": "ISK102",
+      "title": "Operational Communication",
+      "category": "SSHAM 4",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": null,
+      "title": "Foundations in Human Values and Ethics / Energy and Environment",
+      "category": "SSHAM 2 & 3",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": "IMA103",
+      "title": "Real Analysis, Numerical Analysis and Calculus",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": "ICS102",
+      "title": "Object Oriented Programming",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": "ICS202",
+      "title": "Advanced Data Structures and Algorithms",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": "ICS203",
+      "title": "Operating Systems",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": "ICS204",
+      "title": "Database Management Systems",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": "ISK201",
+      "title": "Professional Communication",
+      "category": "SSHAM 5",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": "IEC255",
+      "title": "Computer and Communication Networks",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": "ICS301",
+      "title": "Fundamentals of Full Stack Development",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": "ICS400",
+      "title": "Theory of Computation",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": "ICS341",
+      "title": "Artificial Intelligence",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": "ISK202",
+      "title": "Advanced Communication Skills",
+      "category": "SSHAM 6",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "CSE",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": null,
+      "title": "SSHAM 7",
+      "category": "SSHAM 7",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/computer-science-engineering/b-tech-cse-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": "ICS101",
+      "title": "Computer Programming",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": "IMA101",
+      "title": "Discrete Structures and Matrix Algebra",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": "IEC101",
+      "title": "Overview of Computers Workshop",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": "IEC102",
+      "title": "Digital Logic Design",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": "ISK101",
+      "title": "Essential English (bridge course)",
+      "category": "SEED 1",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": null,
+      "title": "Foundations in Human Values and Ethics / Energy and Environment",
+      "category": "SEED 2 & 3",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": "IMA102",
+      "title": "Probability and Statistics",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": "ICS201",
+      "title": "Data Structures and Algorithms",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": "IEC204",
+      "title": "Signals and Systems",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": "ICS103",
+      "title": "Computer Architecture",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": "ISK102",
+      "title": "Operational Communication",
+      "category": "SSHAM 4",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": null,
+      "title": "Foundations in Human Values and Ethics / Energy and Environment",
+      "category": "SSHAM 2 &3",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": "IMA103",
+      "title": "Real Analysis, Numerical Analysis and Calculus",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": "ICS102",
+      "title": "Object Oriented Programming",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": null,
+      "title": "Advanced Data Structures and Algorithms",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": null,
+      "title": "Database Management Systems",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": null,
+      "title": "Machine Learning",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": "ISK201",
+      "title": "Professional Communication",
+      "category": "SSHAM 5",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": "IEC255",
+      "title": "Computer and Communication Networks",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": null,
+      "title": "Deep Learning",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": null,
+      "title": "Introduction to Data Analytics",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": null,
+      "title": "Artificial Intelligence & Knowledge Representation",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": "ISK202",
+      "title": "Advanced Communication Skills",
+      "category": "SSHAM 6",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "AIDS",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": null,
+      "title": "SEED 7",
+      "category": "SSHAM 7",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/artificial-intelligence-and-data-science/b-tech-ai-ds-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": "ICS101",
+      "title": "Computer Programming",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": "IMA101",
+      "title": "Discrete Structures and Matrix Algebra",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": "IEC101",
+      "title": "Overview of Computers Workshop",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": "IEC102",
+      "title": "Digital Logic Design",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": "ISK101",
+      "title": "Essential English (bridge course)",
+      "category": "SSHAM 1",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 1,
+      "curriculumYear": 2025,
+      "officialCode": null,
+      "title": "Foundations in Human Values and Ethics / Energy and Environment",
+      "category": "SSHAM 2 & 3",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": "IMA102",
+      "title": "Probability and Statistics",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": "ICS201",
+      "title": "Data Structures and Algorithms",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": "IEC204",
+      "title": "Signals and Systems",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": "IEC103",
+      "title": "Basic Electronics Circuits",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": "ISK102",
+      "title": "Operational Communication",
+      "category": "SSHAM 4",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 2,
+      "curriculumYear": 2025,
+      "officialCode": null,
+      "title": "Foundations in Human Values and Ethics / Energy and Environment",
+      "category": "SSHAM 2 & 3",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": "IMA200",
+      "title": "Real Analysis, Numerical Analysis and Calculus",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": "ICS102",
+      "title": "Object Oriented Programming",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": "IEC330",
+      "title": "Control Systems",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": "IEC111",
+      "title": "Circuit and Network Analysis",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": "IEC201",
+      "title": "Embedded Systems",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 3,
+      "curriculumYear": 2025,
+      "officialCode": "ISK201",
+      "title": "Professional Communication",
+      "category": "SSHAM 5",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": "IEC255",
+      "title": "Computer and Communication Networks",
+      "category": "Institute Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": "IEC400",
+      "title": "Fundamentals of Communication",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": "ICS400",
+      "title": "Theory of Computation",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": "IEC202",
+      "title": "Analog Circuits",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": "IEC301",
+      "title": "Electromagnetics and Transmission Lines",
+      "category": "Program Core",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": "ISK202",
+      "title": "Advanced Communication Skills",
+      "category": "SSHAM 6",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    },
+    {
+      "program": "ECE",
+      "semester": 4,
+      "curriculumYear": 2025,
+      "officialCode": null,
+      "title": "SSHAM 7",
+      "category": "SSHAM 7",
+      "sourceUrl": "https://iiits.ac.in/academics/b-tech-programme/electronics-communication-engineering/b-tech-ece-curriculum-2025/"
+    }
+  ]
+}

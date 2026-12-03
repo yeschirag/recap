@@ -25,6 +25,8 @@ Drizzle Kit currently pulls deprecated `@esbuild-kit/core-utils` and `@esbuild-k
 
 ## Official references
 
+Phase 1 additions: `@supabase/supabase-js` verifies API identities and provides browser PKCE OAuth; `react-router` supplies browser navigation; `@tanstack/react-query` manages catalog/profile requests and mutation refresh; `zustand` holds program/semester UI filters; `tailwindcss` and `@tailwindcss/vite` supply the prescribed styling integration. `@fontsource/lora` and `@fontsource/dm-sans` self-host the typefaces chosen for the owner's approved study-desk direction. API dev dependencies `pg`, its types and Drizzle support real database/Auth integration tests. Versions are exact in the manifests and lockfile. Supabase CLI 2.120.0 remains an external local tool and CI installs that exact version.
+
 - [pnpm workspaces](https://pnpm.io/workspaces/)
 - [Vite setup](https://vite.dev/guide/)
 - [Express error handling](https://expressjs.com/en/guide/error-handling.html)

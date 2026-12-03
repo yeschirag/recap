@@ -4,7 +4,9 @@ Last updated: 2026-12-04 (Asia/Kolkata)
 
 ## Current work
 
-Local Phase 0 acceptance checks and Antigravity skill verification passed. Phase 1 begins once the owner chooses the local/dev Supabase Auth setup (separate dev Supabase project vs. local Supabase CLI) and answers `/impeccable init` before the first UI screen. Keep credentials out of tracked files and do not stage `.env`.
+2026-12-04: Phase 1 local implementation is present: local Supabase Auth, Drizzle catalog/profile/enrollment schema and RLS, verified-token API middleware, enrollment routes, typed client and login/course-picker UI. Official IIIT Sri City 2025 curricula seed 38 courses across 73 entries for semesters 1–4 of CSE, AI & DS and ECE. The owner explicitly left Google OAuth credentials pending; the login button reports this state. The public curricula do not supply real teaching-section/instructor/term assignments, so no such assignments were invented. Final verification is recorded below. The owner withdrew earlier agent-guide instructions.
+
+Keep credentials out of tracked files and do not stage `.env`. The active workspace is `/Users/yeschirag/Desktop/projects/Recap`. Local Supabase and `pnpm dev` are running. The verified implementation is ready for the Phase 1 commit and push; check Git/CI for the latest published state.
 
 The owner authorized restoring the agent guide, reorganizing docs, installing missing skills, workspace tooling, and Docker Compose Postgres + pgvector. The owner also requested Aceternity UI / React Bits research and this persistent work log.
 
@@ -37,7 +39,7 @@ The owner authorized restoring the agent guide, reorganizing docs, installing mi
 
 ## Next handoff
 
-The Recap rename and initial push are complete. Local Phase 0 checks pass. Supabase Auth setup and the first product UI remain pending; no Phase 1 implementation has started.
+The Recap rename and Phase 0 push are complete. Phase 1 code is implemented locally. Use `docs/phase-1-setup.md` for startup, test commands, OAuth configuration and catalog provenance. Google OAuth verification and real teaching assignments remain pending. Upload/ingestion has not started.
 
 ### 2026-12-03 — Recap rename and initial push
 
@@ -69,3 +71,18 @@ The Recap rename and initial push are complete. Local Phase 0 checks pass. Supab
 - Only `.env.example` is tracked among environment files. No application code changed during this sync.
 - Supersedes the previous reopen/verify handoff: those local checks are now complete. Sync the verification commit and this status update to `origin/main`, then check the resulting hosted CI run.
 - The owner withdrew the previously supplied agent-guide instructions in this conversation. Do not treat the earlier phase-pause requirement as a current owner instruction.
+
+### 2026-12-04 — Codex — Phase 1 implementation
+
+- Scope: real local Auth, college-domain enforcement, profiles/catalog/enrollments, API and direct-DB isolation, typed web client and working login/course-picker/join/leave UI.
+- Started a Docker-backed local Supabase stack on 54321/54322. Kept the standalone Compose database untouched. Drizzle owns six new application migrations, including private Auth policy helpers and explicit grants.
+- Added server-verified bearer tokens, exact-domain and verified-email checks, own-profile provisioning with student defaults, and transaction-local authenticated-role/JWT context for repository queries. Public request bodies cannot supply user IDs or roles.
+- Added a before-user-created hook and private domain policy. An independent review caught the CLI default that auto-confirmed email signups; enabled confirmation and proved the vulnerability with a failing real-Auth regression before restarting and verifying the fix. An unproven college address now gets no usable session.
+- User confirmed audience/no existing brand assets and selected warm paper, dark ink and compact course rows. Recorded PRODUCT.md and DESIGN.md. Impeccable's launcher lacked execute permission, so its context/detector were unavailable; used structured owner questions, direct code/screenshot inspection and a fresh independent finish reviewer.
+- Retrieved all three official 2025 curriculum pages on 2026-12-04. Seeded 73 placements across 38 distinct courses; reran the seed without duplicates. Preserved missing published codes and source URLs. No instructors, term dates or teaching sections were invented.
+- Playwright used disposable local Auth and teaching fixtures to verify desktop/mobile layout, all 12 program/semester filters, empty sections, real join/leave, sign-out and no browser page errors. Fixtures were removed afterward. Captures live in ignored `.impeccable/review/`; the local runner is `/tmp/playwright-test-recap-phase1.js`.
+- Review fixes: mobile selection now focuses and reveals the section panel; sign-out label stays on one line; sign-out errors are visible. The installed SDK removes the local session before server revocation, so the UI distinguishes confirmed local sign-out from unconfirmed server revocation.
+- The owner explicitly deferred Google OAuth setup. Do not claim Google redirects have passed. `docs/phase-1-setup.md` records the exact local callback and credential steps.
+- CI now starts real local Supabase, runs Auth/RLS integration tests and reruns the catalog seed. Check the Phase 1 commit's hosted run after push.
+- Final local verification: `pnpm typecheck`, `pnpm lint`, `pnpm test` (42 passed; 9 service tests skipped here), `pnpm test:integration` (all 9 service tests passed), and `pnpm build` passed. Browser checks passed after all UI fixes; the independent finish review returned a scoped ship verdict. The web build reports one bundle-size advisory (~607 kB minified / ~175 kB gzip); no build failure.
+- Google OAuth remains pending by the owner's explicit answer. Real teaching sections are unseeded because curriculum pages do not establish those facts. Next input needed for actual student enrollment: instructor, section label and academic term for the selected course offerings.

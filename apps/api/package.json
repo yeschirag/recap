@@ -10,10 +10,15 @@
   },
   "dependencies": {
     "@recap/config": "workspace:*",
+    "@recap/db": "workspace:*",
     "@recap/types": "workspace:*",
+    "@supabase/supabase-js": "2.120.0",
     "express": "5.3.0"
   },
   "devDependencies": {
-    "@types/express": "5.0.6"
+    "@types/express": "5.0.6",
+    "@types/pg": "8.23.1",
+    "drizzle-orm": "0.45.4",
+    "pg": "8.23.1"
   }
 }

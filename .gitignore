@@ -9,5 +9,6 @@ coverage/
 *.log
 .superpowers/
 .impeccable/cache/
+.impeccable/review/
 __pycache__/
 .venv/
