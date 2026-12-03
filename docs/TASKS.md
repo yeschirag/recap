@@ -21,14 +21,14 @@ Load these in addition to the per-task loop in `AGENTS.md` (`writing-plans`, `ex
 
 ## Phase 0: Bootstrap
 
-- [ ] Create the pnpm workspace with the layout in `AGENTS.md`
-- [ ] Shared `tsconfig` (strict), ESLint, Prettier, Vitest
-- [ ] `packages/config` with a Zod-validated env module and `.env.example`
-- [ ] Local Postgres with pgvector for development (docker compose or Supabase CLI) and a separate dev Supabase project
-- [ ] GitHub Actions: install, typecheck, lint, test
-- [ ] `docs/adr/` folder and a template
-- [ ] Owner installs the skills from the setup checklist in `AGENTS.md` (the agent does not install skills itself)
-- [ ] Agent confirms which skills it can see and reports any that are missing
+- [x] Create the pnpm workspace with the layout in `AGENTS.md`
+- [x] Shared `tsconfig` (strict), ESLint, Prettier, Vitest
+- [x] `packages/config` with a Zod-validated env module and `.env.example`
+- [ ] Local Postgres with pgvector for development (docker compose or Supabase CLI) and a separate dev Supabase project _(Docker Compose + pgvector done; dev Supabase project deferred to Phase 1)_
+- [x] GitHub Actions: install, typecheck, lint, test
+- [x] `docs/adr/` folder and a template
+- [x] Owner installs the skills from the setup checklist in `AGENTS.md` (the agent does not install skills itself)
+- [x] Agent confirms which skills it can see and reports any that are missing _(all 16 checklist/project skills visible in Antigravity)_
 - [ ] When the first UI task starts: run `/impeccable init` with the owner and commit `PRODUCT.md` and `DESIGN.md`
 
 **Acceptance:** `pnpm install && pnpm typecheck && pnpm lint && pnpm test` passes on a clean clone. `pnpm dev` starts empty web, API and worker apps. The API returns `200` on `GET /health`.
