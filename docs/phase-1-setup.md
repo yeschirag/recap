@@ -21,6 +21,8 @@ pnpm dev
 
 ## Google OAuth
 
+For local testing before OAuth setup, run `pnpm dev:account`, then restart `pnpm dev`. This creates or rotates an explicitly marked local student account, prints its credentials once, saves them in ignored `.recap-test-login.json` (mode 0600), and enables the local test login form. It also adds sections labeled `Demo`, with a local demo instructor and term, for the seeded courses. These are test fixtures, not actual teaching assignments. The form is absent from production builds, and the API advertises it only for an opted-in development server using the local Supabase endpoints. Login uses real Auth passwords and the usual verified-email/domain checks; it does not bypass API authentication or RLS.
+
 The committed local provider config leaves Google disabled until credentials exist. The UI also disables its button until `GOOGLE_AUTH_ENABLED=true`; this flag alone does not configure Google.
 
 1. Create a Google OAuth web client for this project. Add `http://127.0.0.1:54321/auth/v1/callback` as an authorized redirect URI and the web origin `http://127.0.0.1:5173`. Configure consent/audience for the intended college accounts.

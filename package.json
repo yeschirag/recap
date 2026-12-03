@@ -20,6 +20,7 @@
     "auth:up": "supabase start --exclude studio,realtime,storage-api,imgproxy,edge-runtime,logflare,vector,supavisor,postgres-meta",
     "auth:down": "supabase stop",
     "local:env": "node --conditions=development --import tsx packages/config/src/setup-local-env.ts",
+    "dev:account": "node --conditions=development --import tsx apps/api/src/setup-test-account.ts",
     "auth:setup": "node --conditions=development --import tsx packages/db/src/local-setup.ts",
     "db:seed": "node --conditions=development --import tsx packages/db/src/seed.ts",
     "db:up": "docker compose up -d --wait",

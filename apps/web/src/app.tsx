@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { createClient, type Session, type SupabaseClient } from '@supabase/supabase-js';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link, useNavigate } from 'react-router';
+import { Link, useMatch, useNavigate } from 'react-router';
 import { ApiError, createApiClient } from '@recap/api-client';
 import type { Course, PublicConfig } from '@recap/types';
 import { useCatalogFilters } from './ui-state.js';
+import { CourseWorkspace } from './workspace/workspace.js';
 
 type Runtime = { client: SupabaseClient; config: PublicConfig };
 const message = (error: unknown) =>
@@ -72,6 +73,8 @@ function SessionGate({ runtime }: { runtime: Runtime }) {
   const [ready, setReady] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [testEmail, setTestEmail] = useState('');
+  const [testPassword, setTestPassword] = useState('');
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   useEffect(() => {
@@ -119,6 +122,23 @@ function SessionGate({ runtime }: { runtime: Runtime }) {
     setSession(null);
     navigate('/');
   }
+  async function testSignIn(event: React.SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      const { error } = await runtime.client.auth.signInWithPassword({
+        email: testEmail.trim(),
+        password: testPassword,
+      });
+      if (error) setError('Test sign-in failed. Check your email and password');
+      else setTestPassword('');
+    } catch {
+      setError('Test sign-in could not connect. Try again');
+    } finally {
+      setBusy(false);
+    }
+  }
   if (!ready)
     return (
       <main className="setup-state">
@@ -162,6 +182,32 @@ function SessionGate({ runtime }: { runtime: Runtime }) {
               Google sign-in will open once campus account setup is complete.
             </p>
           )}
+          {import.meta.env.DEV && runtime.config.devPasswordLoginEnabled && (
+            <form className="test-login" onSubmit={(event) => void testSignIn(event)}>
+              <h3>Local test account</h3>
+              <label htmlFor="test-email">Email</label>
+              <input
+                id="test-email"
+                type="email"
+                autoComplete="username"
+                required
+                value={testEmail}
+                onChange={(event) => setTestEmail(event.target.value)}
+              />
+              <label htmlFor="test-password">Password</label>
+              <input
+                id="test-password"
+                type="password"
+                autoComplete="current-password"
+                required
+                value={testPassword}
+                onChange={(event) => setTestPassword(event.target.value)}
+              />
+              <button type="submit" className="primary" disabled={busy}>
+                {busy ? 'Signing in…' : 'Sign in to test account'}
+              </button>
+            </form>
+          )}
           {error && (
             <p className="error" role="alert">
               {error}
@@ -202,10 +248,31 @@ function Catalog({
     }
   }, [selected]);
   const { program, semester, selectProgram, selectSemester } = useCatalogFilters();
+  const workspace = useMatch('/courses/:courseId/sections/:sectionId/*');
   const visible =
     catalog.data?.filter((course) =>
       course.offerings.some((o) => o.program === program && o.semester === semester),
     ) ?? [];
+  if (workspace && me.isSuccess && catalog.isSuccess) {
+    const course = catalog.data.find((item) => item.id === workspace.params.courseId);
+    return course ? (
+      <WorkspaceGate
+        key={workspace.params.sectionId}
+        course={course}
+        sectionId={workspace.params.sectionId ?? ''}
+        view={workspace.params['*'] || 'overview'}
+        api={api}
+        signOut={signOut}
+        signOutError={signOutError}
+      />
+    ) : (
+      <main className="setup-state">
+        <h1>Course not found.</h1>
+        <p>This course is not in the current catalog.</p>
+        <Link to="/">Back to courses</Link>
+      </main>
+    );
+  }
   return (
     <main className="catalog-layout">
       <div className="catalog-heading">
@@ -386,7 +453,17 @@ function Sections({ course, api }: { course: Course; api: ReturnType<typeof crea
                     ? 'Leave section'
                     : 'Join section'}
               </button>
-              {s.enrolled && <span className="enrolled">Enrolled</span>}
+              {s.enrolled && (
+                <>
+                  <span className="enrolled">Enrolled</span>
+                  <Link
+                    className="open-workspace"
+                    to={`/courses/${course.id}/sections/${s.id}/overview`}
+                  >
+                    Open workspace <span aria-hidden="true">→</span>
+                  </Link>
+                </>
+              )}
             </li>
           ))}
         </ul>
@@ -397,5 +474,59 @@ function Sections({ course, api }: { course: Course; api: ReturnType<typeof crea
         </p>
       )}
     </>
+  );
+}
+
+function WorkspaceGate({
+  course,
+  sectionId,
+  view,
+  api,
+  signOut,
+  signOutError,
+}: {
+  course: Course;
+  sectionId: string;
+  view: string;
+  api: ReturnType<typeof createApiClient>;
+  signOut(): Promise<void>;
+  signOutError: string;
+}) {
+  const sections = useQuery({
+    queryKey: ['sections', course.id],
+    queryFn: () => api.sections(course.id),
+  });
+  const section = sections.data?.find((item) => item.id === sectionId);
+  if (sections.isLoading)
+    return (
+      <main className="setup-state">
+        <p role="status">Opening your course workspace…</p>
+      </main>
+    );
+  if (sections.isError)
+    return (
+      <main className="setup-state">
+        <h1>Couldn’t open this section.</h1>
+        <p role="alert">{message(sections.error)}</p>
+        <button onClick={() => void sections.refetch()}>Try again</button>
+        <Link to="/">Back to courses</Link>
+      </main>
+    );
+  if (!section?.enrolled)
+    return (
+      <main className="setup-state">
+        <h1>Join your section first.</h1>
+        <p>Open your course and join its section to access this workspace.</p>
+        <Link to="/">Find your section</Link>
+      </main>
+    );
+  return (
+    <CourseWorkspace
+      course={course}
+      section={section}
+      view={view}
+      signOut={signOut}
+      signOutError={signOutError}
+    />
   );
 }

@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { createRepository } from '@recap/db';
 import type { ServerEnv } from '@recap/config/env';
+import { devPasswordLoginEnabled } from '@recap/config/env';
 import type { ApiServices } from './routes.js';
 
 export function createServices(env: ServerEnv): ApiServices | undefined {
@@ -11,6 +12,7 @@ export function createServices(env: ServerEnv): ApiServices | undefined {
   return {
     repository: createRepository(env.DATABASE_URL),
     config: {
+      devPasswordLoginEnabled: devPasswordLoginEnabled(env),
       googleEnabled: env.GOOGLE_AUTH_ENABLED,
       supabaseUrl: env.SUPABASE_URL,
       supabaseKey: env.SUPABASE_ANON_KEY,

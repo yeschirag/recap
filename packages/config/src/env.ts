@@ -20,6 +20,10 @@ const serverEnvSchema = z.object({
     .enum(['true', 'false'])
     .default('false')
     .transform((v) => v === 'true'),
+  DEV_PASSWORD_LOGIN_ENABLED: z
+    .enum(['true', 'false'])
+    .default('false')
+    .transform((v) => v === 'true'),
   STORAGE_BUCKET: optionalText,
   LLM_PROVIDER: optionalText,
   LLM_MODEL: optionalText,
@@ -45,6 +49,19 @@ const serverEnvSchema = z.object({
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
+
+export function devPasswordLoginEnabled(env: ServerEnv): boolean {
+  if (env.NODE_ENV !== 'development' || !env.DEV_PASSWORD_LOGIN_ENABLED || !env.SUPABASE_URL)
+    return false;
+  const auth = new URL(env.SUPABASE_URL);
+  const db = new URL(env.DATABASE_URL);
+  return (
+    auth.origin === 'http://127.0.0.1:54321' &&
+    db.hostname === '127.0.0.1' &&
+    db.port === '54322' &&
+    db.pathname === '/postgres'
+  );
+}
 
 export function parseServerEnv(input: Record<string, unknown>): ServerEnv {
   const normalized = Object.fromEntries(

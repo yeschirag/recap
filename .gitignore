@@ -4,6 +4,7 @@ coverage/
 *.tsbuildinfo
 .DS_Store
 .env
+.recap-test-login.json
 .env.*
 !.env.example
 *.log

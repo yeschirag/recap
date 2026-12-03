@@ -1,9 +1,28 @@
 import { describe, expect, it } from 'vitest';
-import { parseServerEnv } from './env.js';
+import { parseServerEnv, devPasswordLoginEnabled } from './env.js';
 
 const localDatabaseUrl = 'postgresql://recap@127.0.0.1:54329/recap';
 
 describe('server configuration', () => {
+  it('allows test password login only when opted into the local development stack', () => {
+    const input = {
+      DATABASE_URL: 'postgresql://postgres@127.0.0.1:54322/postgres',
+      SUPABASE_URL: 'http://127.0.0.1:54321',
+      DEV_PASSWORD_LOGIN_ENABLED: 'true',
+    };
+    expect(devPasswordLoginEnabled(parseServerEnv(input))).toBe(true);
+    expect(devPasswordLoginEnabled(parseServerEnv({ ...input, NODE_ENV: 'production' }))).toBe(
+      false,
+    );
+    expect(
+      devPasswordLoginEnabled(
+        parseServerEnv({ ...input, SUPABASE_URL: 'https://example.supabase.co' }),
+      ),
+    ).toBe(false);
+    expect(
+      devPasswordLoginEnabled(parseServerEnv({ ...input, DEV_PASSWORD_LOGIN_ENABLED: 'false' })),
+    ).toBe(false);
+  });
   it('requires an explicit database URL', () => {
     expect(() => parseServerEnv({})).toThrow(/DATABASE_URL/);
   });

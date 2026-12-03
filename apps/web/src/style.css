@@ -12,6 +12,33 @@
 body {
   margin: 0;
 }
+.test-login {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #cfcec0;
+}
+.test-login h3 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+.test-login label {
+  display: block;
+  margin: 16px 0 8px;
+}
+.test-login input {
+  width: 100%;
+  padding: 12px;
+  background: #fffdf7;
+  color: #302e27;
+  border: 1px solid #a6a697;
+  border-radius: 6px;
+  font: inherit;
+}
+.test-login input:focus-visible {
+  outline: 3px solid #738452;
+  outline-offset: 3px;
+}
 ::selection {
   background: #d4dec0;
   color: #272c20;

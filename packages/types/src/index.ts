@@ -57,6 +57,7 @@ export const sectionQuerySchema = z.strictObject({ courseId: uuidSchema });
 export const coursesResponseSchema = z.array(courseSchema);
 export const sectionsResponseSchema = z.array(sectionSchema);
 export const publicConfigSchema = z.object({
+  devPasswordLoginEnabled: z.boolean().optional(),
   googleEnabled: z.boolean().optional(),
   supabaseUrl: z.url(),
   supabaseKey: z.string().min(1),

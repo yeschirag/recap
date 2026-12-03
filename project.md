@@ -4,6 +4,10 @@ Last updated: 2026-12-04 (Asia/Kolkata)
 
 ## Current work
 
+2026-12-04: The course workspace and full web UI preview are implemented and verified locally. The paper/ink/olive design is retained. Course selection and real enrollment lead to a route-addressable workspace with Overview, Materials, Ask Recap and Practice. Uploads, source pages, Q&A and study tools use explicit interface previews; ingestion is paused. Independent finish review returned **ship** for this UI preview. See `docs/ui-workspace.md` for behavior and component decisions.
+
+Early Phase 2 scaffolding (material/page schema declarations, repository and queue helpers, shared types and dependencies) remains uncommitted and inactive; no ingestion migration or upload route has been applied. Prior local-test-login changes and credentials remain intact. No real decks are available. `pnpm eval` exits 2 because its Phase 3 harness and baseline do not exist.
+
 2026-12-04: Phase 1 local implementation is present: local Supabase Auth, Drizzle catalog/profile/enrollment schema and RLS, verified-token API middleware, enrollment routes, typed client and login/course-picker UI. Official IIIT Sri City 2025 curricula seed 38 courses across 73 entries for semesters 1–4 of CSE, AI & DS and ECE. The owner explicitly left Google OAuth credentials pending; the login button reports this state. The public curricula do not supply real teaching-section/instructor/term assignments, so no such assignments were invented. Final verification is recorded below. The owner withdrew earlier agent-guide instructions.
 
 Keep credentials out of tracked files and do not stage `.env`. The active workspace is `/Users/yeschirag/Desktop/projects/Recap`. Local Supabase and `pnpm dev` are running. Phase 1 implementation commit `5073f48` is pushed to `origin/main` and hosted CI passed. Google setup remains deferred and real teaching assignments remain outstanding.
@@ -39,7 +43,7 @@ The owner authorized restoring the agent guide, reorganizing docs, installing mi
 
 ## Next handoff
 
-The Recap rename and Phase 0 push are complete. Phase 1 code is implemented locally. Use `docs/phase-1-setup.md` for startup, test commands, OAuth configuration and catalog provenance. Google OAuth verification and real teaching assignments remain pending. Upload/ingestion has not started.
+Use `/Users/yeschirag/Desktop/projects/Recap`. Local app: http://127.0.0.1:5173. Sign in with the existing ignored test credentials, choose a course, join its demo section and open the workspace. The UI flow is complete at preview scope; do not represent file selection as an upload or the authored Q&A as AI output. See `docs/ui-workspace.md`. Ingestion is paused by the owner, with inactive early scaffolding preserved locally. Google OAuth, cloud setup and real teaching assignments remain pending.
 
 ### 2026-12-03 — Recap rename and initial push
 
@@ -86,3 +90,23 @@ The Recap rename and Phase 0 push are complete. Phase 1 code is implemented loca
 - CI now starts real local Supabase, runs Auth/RLS integration tests and reruns the catalog seed. Implementation commit `5073f48` passed [hosted CI run 47185386324](https://github.com/yeschirag/recap/actions/runs/47185386324), including all checks, real integration tests, two seed runs and pgvector verification. This status-only documentation follow-up does not change the verified implementation.
 - Final local verification: `pnpm typecheck`, `pnpm lint`, `pnpm test` (42 passed; 9 service tests skipped here), `pnpm test:integration` (all 9 service tests passed), and `pnpm build` passed. Browser checks passed after all UI fixes; the independent finish review returned a scoped ship verdict. The web build reports one bundle-size advisory (~607 kB minified / ~175 kB gzip); no build failure.
 - Google OAuth remains pending by the owner's explicit answer. Real teaching sections are unseeded because curriculum pages do not establish those facts. Next input needed for actual student enrollment: instructor, section label and academic term for the selected course offerings.
+
+### 2026-12-04 — Codex — Local test login
+
+- Owner requested test credentials and startup. Added an opt-in password form restricted to the local development stack and omitted from production builds. It signs in through real Supabase Auth; API verification and RLS still apply.
+- `pnpm dev:account` creates or rotates the marked local student fixture, writes credentials to ignored `.recap-test-login.json` with mode 0600, and enables `DEV_PASSWORD_LOGIN_ENABLED` in ignored `.env`. No passwords are stored in this log or tracked source.
+- Added clearly labeled `Demo` sections to all seeded courses with a local demo instructor and term, so enrollment can be tried without inventing real teaching assignments.
+- Restarted web, API and worker at `http://127.0.0.1:5173`. Verified wrong-password feedback, real form login, demo join/leave, sign-out and mobile layout in Playwright. Typecheck, lint, build, 43 unit/API tests and 9 real Auth/RLS tests passed. These latest test-login source changes are local and uncommitted.
+- Google OAuth remains deferred. Real teaching assignments are still needed for actual student enrollment; demo sections are local testing fixtures only.
+
+### 2026-12-04 — Codex — Course workspace and full UI flow
+
+- Owner chose UI work while ingestion is paused, then requested the course workspace and full flow. Extended the existing study-desk identity without changing the design system.
+- Added enrolled-section workspace routes with Overview, Materials, Ask Recap and Practice. Direct links check real section membership; leaving a section blocks its workspace. Catalog, real local Auth and enrollment are retained.
+- Built compact searchable/filterable source rows, authored page previews and citation navigation, picker/drop upload previews with validation and removable device-only metadata, sample Q&A with visit-only bookmarking, flashcards with review progress and a deterministic quiz with explanations/results/reset. Empty, invalid-file, permission, unknown-view and typed-question preview states are explicit. No file content is uploaded or processed, and no AI response is generated.
+- Researched official shadcn/Radix, Aceternity File Upload and React Bits Stepper docs. Added exact Radix dialog and Lucide dependencies with justifications in `docs/ui-workspace.md`; other interactions use original React/CSS. Reduced motion is respected.
+- Browser checks passed at 320, 390, 768, 1024 and 1440 px: real test login, joining/opening/leave access gate, direct reload, source pagination, Escape/focus restoration, search/filter/empty states, invalid/valid file selection and removal, sample question/citation/save, typed-question disclosure, all flashcards, quiz scoring/reset and sign-out. No page errors. Runner: `/tmp/playwright-test-recap-workspace.js`; captures: ignored `.impeccable/review/workspace-*.png`.
+- Corrected dialog focus return, source-type label semantics, flashcard accessible descriptions/live announcements and muted-label contrast. Settled animations before final dialog captures. Independent review returned **ship** for the five captured views and supplied flow-test evidence; ingestion was outside review scope.
+- Verification: `pnpm typecheck`, `pnpm lint`, `pnpm test` (43 passed, 9 service tests skipped), `pnpm test:integration` (all 9 passed), and `pnpm build` passed. The production web bundle has a size advisory (~685 kB minified / ~200 kB gzip). `pnpm eval` remains unavailable until its Phase 3 harness/baseline; this change adds no retrieval pipeline.
+- Skills used: impeccable, animate and playwright-skill. Impeccable launcher/detector remained unavailable; inspected the existing product/design, code and rendered screenshots directly, followed by fresh independent review.
+- Preparing the reviewed UI and prior local-test-login source for the authorized repository. Preserve inactive ingestion scaffolding in the working tree; it has not been migrated or connected. No local credentials are staged.
