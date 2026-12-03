@@ -1,0 +1,19 @@
+{
+  "name": "@recap/rag",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "exports": {
+    ".": {
+      "development": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "@recap/ai": "workspace:*",
+    "@recap/types": "workspace:*"
+  }
+}

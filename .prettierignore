@@ -1,0 +1,7 @@
+pnpm-lock.yaml
+node_modules/
+dist/
+coverage/
+.agents/skills/
+.agent/skills/
+packages/db/migrations/

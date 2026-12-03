@@ -1,0 +1,40 @@
+{
+  "name": "recap",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=26.11.1 <27",
+    "pnpm": "12.25.1"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @recap/web --filter @recap/api --filter @recap/worker run dev",
+    "build": "pnpm -r --if-present run build",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "db:generate": "pnpm --filter @recap/config build && pnpm --filter @recap/db db:generate",
+    "db:migrate": "pnpm --filter @recap/config build && pnpm --filter @recap/db db:migrate",
+    "eval": "python3 evals/run.py"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "globals": "17.15.0",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2",
+    "vite": "8.4.1",
+    "supertest": "7.3.2",
+    "@types/supertest": "7.2.1"
+  }
+}

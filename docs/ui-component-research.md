@@ -1,0 +1,19 @@
+# UI component research
+
+Reviewed official component docs on 2026-12-03 at the owner's request. These are candidates for the first design session, not an approved visual direction. The web app currently mounts an empty React root.
+
+| Candidate                                                                                            | Possible Recap use                                          | Adaptation to evaluate                                                                                                                  |
+| ---------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| [Aceternity File Upload](https://ui.aceternity.com/components/file-upload)                           | File selection in the material upload flow                  | Add keyboard access, permitted types, size limits and real upload/error states. File selection alone does not upload or process a file. |
+| [Aceternity Lens](https://ui.aceternity.com/components/lens)                                         | Magnify equations or handwriting in a citation preview      | Keep a normal full-page viewer with tap/keyboard zoom; hover magnification cannot be the only access.                                   |
+| [Aceternity Grid and Dot Backgrounds](https://ui.aceternity.com/components/grid-and-dot-backgrounds) | Quiet paper/grid treatment on login or an introductory page | Try a low-contrast static treatment that leaves course text readable. Decide with the owner during init.                                |
+| [Aceternity Multi Step Loader](https://ui.aceternity.com/components/multi-step-loader)               | Visual reference for ingestion stages                       | Drive stages from SSE job events, with persisted failures and retry. Do not show timer-driven progress as actual processing.            |
+| [React Bits Stepper](https://reactbits.dev/components/stepper)                                       | Course/section selection or upload metadata steps           | Use real form validation, visible labels, keyboard navigation and reduced motion. Keep short forms on one screen where possible.        |
+| [React Bits Animated List](https://reactbits.dev/components/animated-list)                           | Material or course selection                                | Verify list semantics, focus handling and long-list behavior. Limit entrance motion for frequent study use.                             |
+| [React Bits Dot Grid](https://reactbits.dev/backgrounds/dot-grid)                                    | Optional interactive background for an introductory surface | Compare it with the static CSS treatment; measure device cost and provide a reduced-motion fallback.                                    |
+
+These usage suggestions are design judgments, not capabilities guaranteed by the libraries. The React Bits docs offer TypeScript/Tailwind variants. Their registry commands are recorded upstream; inspect the selected component, dependencies and license before importing it. Preserve any required attribution.
+
+Start the design session with the citation preview, upload progress and voice interface, as the agent guide requires. Use shadcn/ui primitives for standard controls where they fit; use selected components above for specific interactions. Keep expensive background effects away from reading and citation surfaces unless testing supports them.
+
+Before the first product screen, run `/impeccable init` with the owner and save `PRODUCT.md` and `DESIGN.md`. Then follow critique, audit and copy passes. No branding, colors or tone have been invented in Phase 0.

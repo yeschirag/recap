@@ -1,0 +1,35 @@
+{
+  "name": "@recap/config",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "exports": {
+    "./env": {
+      "browser": null,
+      "development": "./src/env.ts",
+      "default": "./dist/env.js"
+    },
+    "./server": {
+      "browser": null,
+      "development": "./src/server.ts",
+      "default": "./dist/server.js"
+    },
+    "./logger": {
+      "browser": null,
+      "development": "./src/logger.ts",
+      "default": "./dist/logger.js"
+    },
+    "./database": {
+      "browser": null,
+      "development": "./src/database.ts",
+      "default": "./dist/database.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "zod": "4.6.7",
+    "pino": "10.4.0"
+  }
+}
