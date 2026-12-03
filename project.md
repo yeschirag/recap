@@ -37,7 +37,7 @@ The owner authorized restoring the agent guide, reorganizing docs, installing mi
 
 ## Next handoff
 
-The Recap rename and push are complete. Phase 0 remains in progress.
+The Recap rename and initial push are complete. Local Phase 0 checks pass. Supabase Auth setup and the first product UI remain pending; no Phase 1 implementation has started.
 
 ### 2026-12-03 — Recap rename and initial push
 
@@ -55,8 +55,17 @@ The Recap rename and push are complete. Phase 0 remains in progress.
 ### 2026-12-04 — Antigravity — Phase 0 verification and folder rename
 
 - Confirmed all 16 skills from `AGENTS.md` and `docs/TASKS.md` are visible to Antigravity (`writing-plans`, `executing-plans`, `test-driven-development`, `systematic-debugging`, `verification-before-completion`, `supabase`, `supabase-postgres-best-practices`, `recap-rag-evals`, `impeccable`, `unslop-ui`, `expo-router`, `expo-data-fetching`, `expo-native-ui`, `expo-design-system`, `vercel-react-best-practices`, `stop-slop`).
-- Verified `pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm lint`, `pnpm test` (6 files, 37 tests), and `pnpm build` pass on this machine.
+- Verified `pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm lint`, `pnpm test` (6 files, 37 tests), and `pnpm build` passed prior to the `docs/TASKS.md` and `project.md` updates.
 - Smoke-tested `pnpm dev` with an inline local `DATABASE_URL`: Vite served HTTP 200 on `127.0.0.1:5173`, API returned HTTP 200 `{"status":"ok","service":"api"}` on `GET /health`, worker logged idle startup, and `SIGINT` stopped the apps. Docker Desktop was offline during this session, so local Postgres migration was not re-run here (CI verified Postgres + pgvector on commit `a9ff5a9`).
 - Ticked verified Phase 0 items in `docs/TASKS.md`; left the separate dev Supabase project and `/impeccable init` items open for Phase 1.
-- Renamed the local project directory from `CourseLens` to `Recap`.
-- Next: confirm whether Phase 1 uses a dev Supabase project or local Supabase CLI (`supabase start`) so `auth.users` and RLS policies work for Drizzle migrations and tests, then start Phase 1 Task 1 (`profiles`, `courses`, `instructors`, `terms`, `sections`, `enrollments`).
+- The local workspace folder is now `/Users/yeschirag/Desktop/projects/Recap` (changed mid-turn while this session's shell CWD remained bound to `CourseLens`), so post-edit `pnpm lint` and committing `docs/TASKS.md` + `project.md` must be run from the reopened `Recap` workspace.
+- Next: reopen `/Users/yeschirag/Desktop/projects/Recap`, verify `pnpm lint && pnpm typecheck && pnpm test`, commit `docs/TASKS.md` and `project.md`, confirm whether Phase 1 uses a dev Supabase project or local Supabase CLI (`supabase start`), and start Phase 1 Task 1 (`profiles`, `courses`, `instructors`, `terms`, `sections`, `enrollments`).
+
+### 2026-12-04 — Codex — Recap verification and repository sync
+
+- Resumed from `/Users/yeschirag/Desktop/projects/Recap`; the folder, project branding, package names and imports already use Recap / `@recap`.
+- Confirmed `origin` points to `https://github.com/yeschirag/recap.git`. Preserved the existing verification commit and Antigravity's status corrections.
+- Re-ran `pnpm typecheck`, `pnpm lint`, `pnpm test` (6 files, 37 tests) and `pnpm build`; all passed after the folder rename.
+- Only `.env.example` is tracked among environment files. No application code changed during this sync.
+- Supersedes the previous reopen/verify handoff: those local checks are now complete. Sync the verification commit and this status update to `origin/main`, then check the resulting hosted CI run.
+- The owner withdrew the previously supplied agent-guide instructions in this conversation. Do not treat the earlier phase-pause requirement as a current owner instruction.
